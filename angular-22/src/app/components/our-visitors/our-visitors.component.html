@@ -1,0 +1,29 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    <mat-card-title>Our Visitors</mat-card-title>
+    <mat-card-subtitle>Different Devices Used to Visit</mat-card-subtitle>
+    <div id="visitor-chart" class="m-t-32" style="min-height: 260px">
+      <apx-chart [series]="ourvisitorChart.series" [chart]="ourvisitorChart.chart" [labels]="ourvisitorChart.labels"
+        [responsive]="ourvisitorChart.responsive" [tooltip]="ourvisitorChart.tooltip" [legend]="ourvisitorChart.legend"
+        [colors]="ourvisitorChart.colors" [dataLabels]="ourvisitorChart.dataLabels"
+        [plotOptions]="ourvisitorChart.plotOptions" [stroke]="ourvisitorChart.stroke">
+      </apx-chart>
+    </div>
+  </mat-card-content>
+  <div class="b-t-1 p-x-30 p-y-24">
+    <div class="d-flex align-items-center justify-content-center gap-30">
+      <div class="d-flex align-items-center gap-8">
+        <tabler-icon icon="circle-filled" class="text-secondary icon-12 d-flex"></tabler-icon>
+        <span class="text-secondary">Tablet</span>
+      </div>
+      <div class="d-flex align-items-center gap-8">
+        <tabler-icon icon="circle-filled" class="text-primary icon-12 d-flex"></tabler-icon>
+        <span class="text-primary">Mobile</span>
+      </div>
+      <div class="d-flex align-items-center gap-8">
+        <tabler-icon icon="circle-filled" class="text-gray-100 icon-12 d-flex"></tabler-icon>
+        <span class="text-gray-100">Desktop</span>
+      </div>
+    </div>
+  </div>
+</mat-card>

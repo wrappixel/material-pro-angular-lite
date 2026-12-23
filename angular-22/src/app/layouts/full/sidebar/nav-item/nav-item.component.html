@@ -1,0 +1,48 @@
+@if (item().navCap) {
+<div mat-subheader class="nav-caption">
+  {{ item().navCap }}
+</div>
+}
+
+@if (!item().navCap && !item().external) {
+<a mat-list-item (click)="onItemSelected()" class="menu-list-item" [class.activeMenu]="active()"
+  [class.expanded]="expanded()" [class.disabled]="item().disabled">
+  <tabler-icon class="routeIcon" [icon]="item().iconName!" matListItemIcon></tabler-icon>
+  <span class="hide-menu">{{ item().displayName }}</span>
+
+  @if (item().children?.length) {
+  <span class="arrow-icon">
+    <span></span>
+    @if (item().chip) {
+    <span>
+      <span class="{{ item().chipClass }} p-x-8 p-y-4 item-chip f-w-500 rounded-pill ">{{ item().chipContent }}</span>
+    </span>
+    }
+    <mat-icon [style.transform]="expanded() ? 'rotate(180deg)' : null">
+      expand_more
+    </mat-icon>
+  </span>
+  }
+</a>
+}
+
+<!-- external Link -->
+@if (!item().navCap && item().external) {
+<mat-list-item (click)="openExternalLink(item().route)" class="menu-list-item" target="_blank">
+  <tabler-icon class="routeIcon" [icon]="item().iconName!" matListItemIcon></tabler-icon>
+  <span class="hide-menu">{{ item().displayName }} </span>
+  @if (item().chip) {
+  <span>
+    <span class="{{ item().chipClass }} p-x-8 p-y-4 item-chip f-w-500 rounded-pill ">{{ item().chipContent }}</span>
+  </span>
+  }
+</mat-list-item>
+}
+
+<!-- children -->
+@if (expanded()) {
+@for (child of item().children; track child) {
+<app-nav-item [item]="child" (click)="onSubItemSelected(child)" [depth]="depth() + 1">
+</app-nav-item>
+}
+}

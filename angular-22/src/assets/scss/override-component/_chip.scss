@@ -1,0 +1,14 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+@include mat.chips-overrides(
+  (
+    focus-state-layer-color: var(--mat-option-focus-state-layer-color),
+  )
+);
+
+// Keep the tighter vertical rhythm between chips (Material 22 doubled it to 8px)
+html .mat-mdc-chip-set .mdc-evolution-chip-set__chips .mat-mdc-chip {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}

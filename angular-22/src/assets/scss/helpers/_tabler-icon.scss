@@ -1,0 +1,10 @@
+// <tabler-icon> sets its own 24px box inline; the .icon-N helpers override it.
+tabler-icon {
+  display: inline-block;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
