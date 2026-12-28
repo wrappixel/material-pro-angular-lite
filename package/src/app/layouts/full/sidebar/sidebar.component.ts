@@ -1,25 +1,15 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { TablerIconsModule } from 'angular-tabler-icons';
+import { TablerIconComponent } from '@tabler/icons-angular';
 import { MaterialModule } from 'src/app/material.module';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [TablerIconsModule, MaterialModule, RouterModule],
+  imports: [TablerIconComponent, MaterialModule, RouterModule],
   templateUrl: './sidebar.component.html',
 })
-export class SidebarComponent implements OnInit {
-  constructor() {}
-  @Input() showToggle = true;
-  @Output() toggleMobileNav = new EventEmitter<void>();
-  @Output() toggleCollapsed = new EventEmitter<void>();
-
-  ngOnInit(): void {}
+export class SidebarComponent {
+  readonly showToggle = input(true);
+  readonly toggleMobileNav = output<void>();
+  readonly toggleCollapsed = output<void>();
 }

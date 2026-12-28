@@ -5,11 +5,11 @@
   <!-- Mobile Menu -->
 
   <button mat-icon-button (click)="toggleMobileNav.emit()" class="d-flex d-lg-none justify-content-center">
-    <i-tabler name="menu-2" class="icon-20 d-flex"></i-tabler>
+    <tabler-icon icon="menu-2" class="icon-20 d-flex"></tabler-icon>
   </button>
 
   <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Notifications">
-    <i-tabler class="d-flex" name="bell"></i-tabler>
+    <tabler-icon class="d-flex" icon="bell"></tabler-icon>
   </button>
   <mat-menu #menu="matMenu">
     <button mat-menu-item>Item 1</button>
@@ -31,16 +31,16 @@
   </button>
   <mat-menu #profilemenu="matMenu" class="cardWithShadow topbar-dd">
     <button mat-menu-item>
-      <mat-icon class="d-flex align-items-center"><i-tabler name="user" class="icon-18 d-flex"></i-tabler></mat-icon>My
+      <mat-icon class="d-flex align-items-center"><tabler-icon icon="user" class="icon-18 d-flex"></tabler-icon></mat-icon>My
       Profile
     </button>
     <button mat-menu-item>
-      <mat-icon class="d-flex align-items-center"><i-tabler name="mail" class="icon-18 d-flex"></i-tabler></mat-icon>My
+      <mat-icon class="d-flex align-items-center"><tabler-icon icon="mail" class="icon-18 d-flex"></tabler-icon></mat-icon>My
       Account
     </button>
     <button mat-menu-item>
-      <mat-icon class="d-flex align-items-center"><i-tabler name="list-check"
-          class="icon-18 d-flex"></i-tabler></mat-icon>My Task
+      <mat-icon class="d-flex align-items-center"><tabler-icon icon="list-check"
+          class="icon-18 d-flex"></tabler-icon></mat-icon>My Task
     </button>
 
     <div class="p-x-12 m-t-12">

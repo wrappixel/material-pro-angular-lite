@@ -1,7 +1,6 @@
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { ThemePalette } from '@angular/material/core';
 import {
-  ChangeDetectionStrategy,
   Component,
   inject,
   signal,
@@ -52,7 +51,6 @@ export interface Vegetable {
     ReactiveFormsModule,
     MatButtonModule
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppChipsComponent {
   // drag n drop
@@ -86,14 +84,14 @@ export class AppChipsComponent {
   //
   addOnBlur = true;
   readonly separatorKeysCodes = [ENTER, COMMA] as const;
-  fruits: Fruit[] = [{ name: 'Lemon' }, { name: 'Lime' }, { name: 'Apple' }];
+  readonly fruits = signal<Fruit[]>([{ name: 'Lemon' }, { name: 'Lime' }, { name: 'Apple' }]);
 
   add(event: MatChipInputEvent): void {
     const value = (event.value || '').trim();
 
     // Add our fruit
     if (value) {
-      this.fruits.push({ name: value });
+      this.fruits.update((fruits) => [...fruits, { name: value }]);
     }
 
     // Clear the input value
@@ -101,11 +99,7 @@ export class AppChipsComponent {
   }
 
   remove(fruit: Fruit): void {
-    const index = this.fruits.indexOf(fruit);
-
-    if (index >= 0) {
-      this.fruits.splice(index, 1);
-    }
+    this.fruits.update((fruits) => fruits.filter((item) => item !== fruit));
   }
 
   edit(fruit: Fruit, event: MatChipEditedEvent) {
@@ -118,10 +112,9 @@ export class AppChipsComponent {
     }
 
     // Edit existing fruit
-    const index = this.fruits.indexOf(fruit);
-    if (index >= 0) {
-      this.fruits[index].name = value;
-    }
+    this.fruits.update((fruits) =>
+      fruits.map((item) => (item === fruit ? { name: value } : item))
+    );
   }
 
   // form control
@@ -132,16 +125,11 @@ export class AppChipsComponent {
   announcer = inject(LiveAnnouncer);
 
   removeKeyword(keyword: string) {
-    this.keywords.update(keywords => {
-      const index = keywords.indexOf(keyword);
-      if (index < 0) {
-        return keywords;
-      }
-
-      keywords.splice(index, 1);
-      this.announcer.announce(`removed ${keyword}`);
-      return [...keywords];
-    });
+    if (!this.keywords().includes(keyword)) {
+      return;
+    }
+    this.keywords.update((keywords) => keywords.filter((item) => item !== keyword));
+    this.announcer.announce(`removed ${keyword}`);
   }
 
   addForm(event: MatChipInputEvent): void {
@@ -155,7 +143,4 @@ export class AppChipsComponent {
     // Clear the input value
     event.chipInput!.clear();
   }
-}
-function isDragDrop(object: any): object is CdkDragDrop<string[]> {
-  return 'previousIndex' in object;
 }

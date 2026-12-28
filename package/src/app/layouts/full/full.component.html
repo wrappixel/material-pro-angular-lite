@@ -4,20 +4,19 @@
   <!-- VerticalHeader -->
   <!-- ============================================================== -->
 
-  <app-header [showToggle]="!isOver" (toggleMobileNav)="sidenav.toggle()"></app-header>
+  <app-header [showToggle]="!isOver()" (toggleMobileNav)="leftsidenav.toggle()"></app-header>
 
   <mat-sidenav-container class="mainWrapper">
     <!-- ============================================================== -->
     <!-- Vertical Sidebar -->
     <!-- ============================================================== -->
-    <mat-sidenav #leftsidenav [mode]="isOver ? 'over' : 'side'" [opened]="!isOver"
-      (openedChange)="onSidenavOpenedChange($event)" (closedStart)="onSidenavClosedStart()" class="sidebarNav">
+    <mat-sidenav #leftsidenav [mode]="isOver() ? 'over' : 'side'" [opened]="!isOver()" class="sidebarNav">
       <div class="flex-layout">
-        <app-sidebar (toggleMobileNav)="sidenav.toggle()" [showToggle]="isOver"></app-sidebar>
-        <ng-scrollbar class="position-relative" style="height: 100%">
+        <app-sidebar (toggleMobileNav)="leftsidenav.toggle()" [showToggle]="isOver()"></app-sidebar>
+        <ng-scrollbar class="position-relative" style="height: 100%" orientation="vertical">
           <mat-nav-list class="sidebar-list">
             @for(item of navItems; track item) {
-            <app-nav-item [item]="item" (notify)="sidenav.toggle()">
+            <app-nav-item [item]="item" (notify)="leftsidenav.toggle()">
             </app-nav-item>
             }
           </mat-nav-list>
@@ -25,13 +24,9 @@
         <div class="p-20">
           <div class="bg-light-secondary d-flex align-items-center gap-4 rounded p-20 m-t-20">
             <div>
-              <h5 class="f-s-16 f-w-600 m-b-8"> Check Pro <br> Version </h5><a mat-flat-button=""
+              <h5 class="f-s-16 f-w-600 m-b-8"> Check Pro <br> Version </h5><a mat-flat-button
                 href="https://wrappixel.com/templates/materialpro-angular-dashboard/?ref=376#demos" target="_blank"
-                class="d-flex justify-content-center bg-secondary mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-unthemed mat-mdc-button-base"
-                mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple"><span
-                  class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><span class="mdc-button__label">
-                  Check </span><span class="mat-focus-indicator"></span><span
-                  class="mat-mdc-button-touch-target"></span></a>
+                class="d-flex justify-content-center bg-secondary">Check</a>
             </div><img src="/assets/images/backgrounds/rocket.png" alt="imgae" class="side-img m-t--48 m-r--8">
           </div>
         </div>

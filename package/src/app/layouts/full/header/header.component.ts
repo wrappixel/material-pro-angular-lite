@@ -1,14 +1,7 @@
-import {
-  Component,
-  Output,
-  EventEmitter,
-  Input,
-  ViewEncapsulation,
-} from '@angular/core';
-import { TablerIconsModule } from 'angular-tabler-icons';
+import { Component, ViewEncapsulation, input, output } from '@angular/core';
+import { TablerIconComponent } from '@tabler/icons-angular';
 import { MaterialModule } from 'src/app/material.module';
 import { RouterModule } from '@angular/router';
-
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { BrandingComponent } from '../sidebar/branding.component';
 
@@ -17,15 +10,16 @@ import { BrandingComponent } from '../sidebar/branding.component';
   imports: [
     RouterModule,
     NgScrollbarModule,
-    TablerIconsModule,
+    TablerIconComponent,
     MaterialModule,
     BrandingComponent
-],
+  ],
   templateUrl: './header.component.html',
   encapsulation: ViewEncapsulation.None,
 })
 export class HeaderComponent {
-  @Input() showToggle = true;
-  @Input() toggleChecked = false;
-  @Output() toggleMobileNav = new EventEmitter<void>();
+  readonly showToggle = input(true);
+  readonly toggleChecked = input(false);
+  readonly toggleMobileNav = output<void>();
 }
+

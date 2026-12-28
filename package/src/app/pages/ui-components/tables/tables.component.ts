@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
@@ -51,7 +51,7 @@ const PRODUCT_DATA: productsData[] = [
   selector: 'app-tables',
   imports: [
     MatTableModule,
-    CommonModule,
+    TitleCasePipe,
     MatCardModule,
     MaterialModule,
     MatIconModule,

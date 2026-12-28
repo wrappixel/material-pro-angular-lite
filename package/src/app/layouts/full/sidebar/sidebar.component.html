@@ -11,26 +11,26 @@
     <div class="profile-text">
       <a [matMenuTriggerFor]="sdprofile" class="d-flex align-items-center text-white w-100 f-s-16">
         Markarn Doe
-        <i-tabler name="chevron-down" class="icon-18 m-l-auto"></i-tabler>
+        <tabler-icon icon="chevron-down" class="icon-18 m-l-auto"></tabler-icon>
       </a>
     </div>
     <mat-menu #sdprofile="matMenu" xPosition="after" class="cardWithShadow profile-dd">
       <button mat-menu-item>
-        <mat-icon class="d-flex align-items-center"><i-tabler name="settings"
-            class="icon-18 d-flex"></i-tabler></mat-icon>
+        <mat-icon class="d-flex align-items-center"><tabler-icon icon="settings"
+            class="icon-18 d-flex"></tabler-icon></mat-icon>
         Settings
       </button>
       <button mat-menu-item>
-        <mat-icon class="d-flex align-items-center"><i-tabler name="users" class="icon-18 d-flex"></i-tabler></mat-icon>
+        <mat-icon class="d-flex align-items-center"><tabler-icon icon="users" class="icon-18 d-flex"></tabler-icon></mat-icon>
         Profile
       </button>
       <button mat-menu-item>
-        <mat-icon class="d-flex align-items-center"><i-tabler name="bell-off"
-            class="icon-18 d-flex"></i-tabler></mat-icon>
+        <mat-icon class="d-flex align-items-center"><tabler-icon icon="bell-off"
+            class="icon-18 d-flex"></tabler-icon></mat-icon>
         Disable notifications
       </button>
       <a mat-menu-item [routerLink]="['/authentication/login']"><mat-icon
-          class="d-flex align-items-center"><i-tabler name="logout" class="icon-18 d-flex"></i-tabler></mat-icon>
+          class="d-flex align-items-center"><tabler-icon icon="logout" class="icon-18 d-flex"></tabler-icon></mat-icon>
         Sign Out</a>
     </mat-menu>
   </div>

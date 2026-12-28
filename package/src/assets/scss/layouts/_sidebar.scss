@@ -79,6 +79,7 @@
 .sidebar-list {
   &.mdc-list {
     padding: 0 15px;
+    display: flow-root; // keeps the first caption margin from pushing the scrollbar down
 
     .mdc-list-group__subheader {
       margin: 24px 0 0;
@@ -144,8 +145,8 @@
       .mdc-list-item__start {
         margin-right: 0;
         margin-left: 0;
-        width: 22px;
-        height: 22px;
+        width: 22px !important; // beats the inline size set by <tabler-icon>
+        height: 22px !important;
         fill: transparent !important;
       }
 
@@ -199,3 +200,10 @@
     transform: scale3d(1, 1, 0.5);
   }
 }
+// Thin translucent thumb instead of the ngx-scrollbar default (7px blue)
+.sidebarNav ng-scrollbar {
+  --scrollbar-thumb-color: rgb(0 0 0 / 20%);
+  --scrollbar-track-thickness: 5px;
+  --scrollbar-track-color: transparent;
+}
+

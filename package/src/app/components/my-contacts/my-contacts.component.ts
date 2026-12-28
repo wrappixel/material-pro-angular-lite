@@ -41,6 +41,4 @@ export class AppMyContactsComponent {
       subtitle: 'kat@gmail.com',
     },
   ];
-
-  constructor() { }
 }

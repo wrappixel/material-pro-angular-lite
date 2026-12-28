@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { TablerIconsModule } from 'angular-tabler-icons';
+import { TablerIconComponent } from '@tabler/icons-angular';
 import { MaterialModule } from 'src/app/material.module';
 
 @Component({
   selector: 'app-activity-timeline',
-  imports: [MaterialModule, TablerIconsModule],
+  imports: [MaterialModule, TablerIconComponent],
   templateUrl: './activity-timeline.component.html',
 })
 export class AppActivityTimelineComponent {
@@ -43,6 +43,4 @@ export class AppActivityTimelineComponent {
       buttons: 'warn',
     },
   ];
-
-  constructor() { }
 }

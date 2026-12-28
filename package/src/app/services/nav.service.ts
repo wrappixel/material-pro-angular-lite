@@ -1,14 +1,14 @@
-import { Injectable, signal } from '@angular/core';
-import { Event, NavigationEnd, Router } from '@angular/router';
+import { Injectable, inject, signal } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class NavService {
-  showClass: any = false;
+  private readonly router = inject(Router);
 
-  public currentUrl = signal<string | undefined>(undefined);
+  readonly currentUrl = signal<string | undefined>(undefined);
 
-  constructor(private router: Router) {
-    this.router.events.subscribe((event: Event) => {
+  constructor() {
+    this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.currentUrl.set(event.urlAfterRedirects);
       }
